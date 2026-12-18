@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - {os: ubuntu-latest, sdk: '3.14.2'}
+          - {os: ubuntu-latest, sdk: '3.14.0'}
           - {os: ubuntu-latest, sdk: stable}
           - {os: macos-latest, sdk: stable}
     steps:

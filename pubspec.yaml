@@ -6,13 +6,13 @@ repository: https://github.com/rajiv24joshi/flutter-swiftpm-preflight
 issue_tracker: https://github.com/rajiv24joshi/flutter-swiftpm-preflight/issues
 
 environment:
-  sdk: '>=3.14.2 <4.0.0'
+  sdk: '>=3.14.0 <4.0.0'
 
 executables:
   flutter_swiftpm_preflight:
 
 dependencies:
-  xml: ^7.2.0
+  xml: '>=6.6.1 <8.0.0'
   yaml: ^3.1.3
 
 dev_dependencies:

@@ -1,6 +1,6 @@
 # Contributing
 
-Use Dart 3.14.2 or later. From the repository root:
+Use Dart 3.14.0 or later. From the repository root:
 
 ```sh
 dart pub get --enforce-lockfile
