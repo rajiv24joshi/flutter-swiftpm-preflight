@@ -12,7 +12,7 @@ final _package = RegExp(
   r'(?:path|relativePath|productName)\s*=\s*"?[^;\r\n]*FlutterGeneratedPluginSwiftPackage"?\s*;',
 );
 final _prepare = RegExp(
-  r'''(?:^|\s)[^\r\n]*xcode_backend\.sh["']?[ \t]+prepare(?=\s|;|$)''',
+  r'''^[ \t]*(?:"[^"]*xcode_backend\.sh"|'[^']*xcode_backend\.sh'|[^ \t;"']*xcode_backend\.sh)[ \t]+prepare(?=\s|;|$)''',
   multiLine: true,
 );
 

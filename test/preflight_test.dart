@@ -94,6 +94,10 @@ void main() {
     expect(codes(script: xml.replaceFirst('scriptText="', 'scriptText="# ')), [
       'scheme-prepare-missing',
     ]);
+    expect(
+      codes(script: xml.replaceFirst('scriptText="', 'scriptText="echo ')),
+      ['scheme-prepare-missing'],
+    );
     expect(codes(script: xml.replaceFirst(' prepare', ' build')), [
       'scheme-prepare-missing',
     ]);
