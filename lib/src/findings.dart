@@ -7,10 +7,10 @@ final class Finding {
   final String message;
 
   Map<String, String> toJson() => {
-    'code': code,
-    'path': path,
-    'message': message,
-  };
+        'code': code,
+        'path': path,
+        'message': message,
+      };
 }
 
 String renderFindings(List<Finding> findings, {required bool json}) {

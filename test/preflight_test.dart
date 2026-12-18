@@ -7,8 +7,7 @@ import 'package:test/test.dart';
 
 const scheme = '$schemesDir/Runner.xcscheme';
 const pbx = 'productName = FlutterGeneratedPluginSwiftPackage;';
-const xml =
-    '<Scheme><BuildAction><PreActions><ExecutionAction>'
+const xml = '<Scheme><BuildAction><PreActions><ExecutionAction>'
     '<ActionContent scriptText="&quot;\$FLUTTER_ROOT/xcode_backend.sh&quot; prepare"/>'
     '</ExecutionAction></PreActions></BuildAction></Scheme>';
 
@@ -18,14 +17,15 @@ List<String> codes({
   String? script = xml,
   Map<String, String> extra = const {},
   Set<String> artifacts = const {},
-}) => inspect(
-  Project({
-    'pubspec.yaml': yaml,
-    projectFile: project,
-    scheme: ?script,
-    ...extra,
-  }, artifacts),
-).map((finding) => finding.code).toList();
+}) =>
+    inspect(
+      Project({
+        'pubspec.yaml': yaml,
+        projectFile: project,
+        if (script != null) scheme: script,
+        ...extra,
+      }, artifacts),
+    ).map((finding) => finding.code).toList();
 
 void main() {
   test('clean, absent setting and unrelated opt-out are not findings', () {
@@ -79,8 +79,8 @@ void main() {
         extra: {
           'ios/Flutter/Debug.xcconfig':
               '// #include "Pods/Pods-Runner.debug.xcconfig"\n'
-              '/*\n#include "Pods/Pods-Runner.debug.xcconfig"\n*/\n'
-              'NAME = Pods-Runner.debug.xcconfig',
+                  '/*\n#include "Pods/Pods-Runner.debug.xcconfig"\n*/\n'
+                  'NAME = Pods-Runner.debug.xcconfig',
         },
       ),
       isEmpty,
@@ -129,10 +129,10 @@ void main() {
     }
 
     Future<ProcessResult> run(List<String> args) => Process.run(
-      Platform.resolvedExecutable,
-      ['--packages=$packages', bin, ...args],
-      workingDirectory: root.path,
-    );
+          Platform.resolvedExecutable,
+          ['--packages=$packages', bin, ...args],
+          workingDirectory: root.path,
+        );
 
     setUp(() {
       root = Directory.systemTemp.createTempSync('SwiftPM fixture ');
@@ -146,9 +146,10 @@ void main() {
       'default root, help, explicit path, clean strict exit and no writes',
       () async {
         Map<String, String> snapshot() => {
-          for (final file in root.listSync(recursive: true).whereType<File>())
-            file.path: file.readAsStringSync(),
-        };
+              for (final file
+                  in root.listSync(recursive: true).whereType<File>())
+                file.path: file.readAsStringSync(),
+            };
         final before = snapshot();
         final result = await run(['--strict', '--json']);
         expect(result.exitCode, 0);
