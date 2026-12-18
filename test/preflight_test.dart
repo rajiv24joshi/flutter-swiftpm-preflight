@@ -103,6 +103,13 @@ void main() {
     ]);
   });
 
+  test('recognizes a Flutter-generated prepare step invoked via /bin/sh', () {
+    expect(
+      codes(script: xml.replaceFirst('scriptText="', 'scriptText="/bin/sh ')),
+      isEmpty,
+    );
+  });
+
   test('missing, malformed and second shared schemes are checked', () {
     expect(codes(script: null), ['shared-scheme-missing']);
     expect(codes(script: '<broken'), ['scheme-xml-invalid']);
