@@ -57,10 +57,10 @@ dependency resolution and signing outside the checker.
 - Dart pubspec metadata, including the repository, issue tracker, SDK
   range, and executable mapping. Intended install command:
   `dart pub global activate flutter_swiftpm_preflight`. Also support the
-  [per-project dev dependency workflow](docs/PROJECT_INSTALL.md) for teams
+  [per-project dev dependency workflow](doc/PROJECT_INSTALL.md) for teams
   that want to pin the checker in CI.
 - Git and GitHub Actions as described in the
-  [quality and maintenance plan](docs/QUALITY.md). Local smoke testing
+  [quality and maintenance plan](doc/QUALITY.md). Local smoke testing
   uses a fresh Flutter app on the Mac, not any employer or client repo.
 - README for installation, example output, supported scope, and exit codes;
   CONTRIBUTING for tests and PR expectations; CHANGELOG for releases; LICENSE
