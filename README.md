@@ -36,3 +36,5 @@ signing, or infer the global Flutter configuration. Verify with an iOS
 build before removing CocoaPods. See [Flutter's migration guide](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and [the release checklist](doc/RELEASE.md).
+
+Licensed under the [MIT License](LICENSE).
