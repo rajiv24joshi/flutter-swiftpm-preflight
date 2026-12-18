@@ -1,7 +1,6 @@
 name: flutter_swiftpm_preflight
 description: Read-only Swift Package Manager migration checks for Flutter iOS projects.
 version: 0.1.0
-publish_to: none
 repository: https://github.com/rajiv24joshi/flutter-swiftpm-preflight
 issue_tracker: https://github.com/rajiv24joshi/flutter-swiftpm-preflight/issues
 

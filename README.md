@@ -8,8 +8,7 @@ changing Xcode settings or removing CocoaPods. This read-only CLI needs
 
 ### In a Flutter project
 
-Once version 0.1.0 is on pub.dev, add it to your existing `dev_dependencies`
-in `pubspec.yaml`:
+Add the checker to your existing `dev_dependencies` in `pubspec.yaml`:
 
 ```yaml
 dev_dependencies:
@@ -27,14 +26,14 @@ This pins the checker for the team. It does not add code to your shipped app.
 
 ### As a standalone command
 
-After publication, use these commands for one-off scans:
+Use these commands for one-off scans:
 
 ```sh
 dart pub global activate flutter_swiftpm_preflight 0.1.0
 dart pub global run flutter_swiftpm_preflight /path/to/flutter_app
 ```
 
-To try a source checkout before publication instead, run `dart pub get` from
+To try a source checkout instead, run `dart pub get` from
 the checker repository, then `dart run flutter_swiftpm_preflight /path/to/flutter_app`.
 
 ## Use it in CI

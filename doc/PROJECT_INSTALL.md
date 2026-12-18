@@ -1,7 +1,6 @@
 # Run the checker inside a Flutter project
 
-The following is the intended workflow **after v0.1.0 is published**. Install
-the checker as a development dependency so each project controls the version.
+Install the checker as a development dependency so each project controls the version.
 It does not need to be imported into the Flutter app.
 
 Add this under the existing `dev_dependencies` key in the consuming project's

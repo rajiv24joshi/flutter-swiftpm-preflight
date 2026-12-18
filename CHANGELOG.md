@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Add a read-only SwiftPM preflight for standard Flutter iOS Runner projects.
 - Check Flutter project settings, Xcode package markers, prepare steps and Pods traces.
