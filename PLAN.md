@@ -56,7 +56,9 @@ dependency resolution and signing outside the checker.
   the oldest Dart SDK we actually verify and test it alongside current stable.
 - Dart pubspec metadata, including the repository, issue tracker, SDK
   range, and executable mapping. Intended install command:
-  `dart pub global activate flutter_swiftpm_preflight`.
+  `dart pub global activate flutter_swiftpm_preflight`. Also support the
+  [per-project dev dependency workflow](docs/PROJECT_INSTALL.md) for teams
+  that want to pin the checker in CI.
 - Git and GitHub Actions as described in the
   [quality and maintenance plan](docs/QUALITY.md). Local smoke testing
   uses a fresh Flutter app on the Mac, not any employer or client repo.
