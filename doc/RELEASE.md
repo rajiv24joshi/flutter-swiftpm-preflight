@@ -21,4 +21,5 @@ checker as a local dev dependency. The default directory and explicit-path
 invocations returned the same clean JSON. An injected Podfile produced a
 strict-mode finding. A repeated scan did not change the iOS file contents.
 The app with path_provider built for iOS Simulator on Flutter 3.50.2,
-Dart 3.14.2, and Xcode 27.2. No package was published.
+Dart 3.14.2, and Xcode 27.2. Global activation from a local path in a
+separate Pub cache also worked. No package was published.

@@ -14,4 +14,4 @@ same commit; include docs if users see different behavior. Use an imperative
 commit subject. Do not include private app projects, SDK configs, signing
 files or actual secrets in test cases. Report a false finding with an isolated
 synthetic example and the Flutter/Xcode versions, not a customer repository.
-See the [test matrix](docs/QUALITY.md) and [dependency policy](docs/DEPENDENCIES.md).
+See the [test matrix](doc/QUALITY.md) and [dependency policy](doc/DEPENDENCIES.md).
