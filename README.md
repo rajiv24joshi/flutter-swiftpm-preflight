@@ -1,40 +1,81 @@
 # Flutter SwiftPM Preflight
 
-A read-only Dart CLI for reviewing the Swift Package Manager migration of a
-Flutter iOS app with the standard Runner layout. It checks project-level
-SwiftPM settings, generated package markers, shared Xcode scheme pre-actions,
-and signs of CocoaPods integration. It needs Dart 3.5.0 or newer, not Flutter or Xcode, to scan.
+Find Swift Package Manager migration gaps in a Flutter iOS project before
+changing Xcode settings or removing CocoaPods. This read-only CLI needs
+**Dart 3.5.0 or newer**. It does not need Flutter or Xcode to scan project files.
 
-**Unreleased.** The package is not on pub.dev yet. To try the feature branch
-from its checkout:
+## Install and run
 
-```sh
-dart pub get
-dart run flutter_swiftpm_preflight /path/to/your/flutter_app
-dart run flutter_swiftpm_preflight --strict --json /path/to/your/flutter_app
+### In a Flutter project
+
+Once version 0.1.0 is on pub.dev, add it to your existing `dev_dependencies`
+in `pubspec.yaml`:
+
+```yaml
+dev_dependencies:
+  flutter_swiftpm_preflight: 0.1.0
 ```
 
-With no path argument it scans the current directory. Once published you can
-[pin it as a dev dependency and run it inside the consuming app](doc/PROJECT_INSTALL.md).
-You can also [install it globally](https://dart.dev/tools/pub/cmd/pub-global)
-for one-off scans. It doesn't import anything into your app.
+Run from the app directory that contains `pubspec.yaml`:
 
-### Reports and exit codes
+```sh
+flutter pub get
+dart run flutter_swiftpm_preflight
+```
 
-- **0:** Scan completed. Advisory findings don't fail the default command.
-- **1:** Scan completed with findings and `--strict` was set.
-- **2:** Invalid arguments or an unreadable/unsupported project layout.
+This pins the checker for the team. It does not add code to your shipped app.
 
-Text reports include a stable finding code, a relative path and a next check.
-JSON reports use `schema_version: 1` and a `findings` array. Execution
-failures go to stderr.
+### As a standalone command
 
-A Podfile can be an intentional Flutter fallback, not a failed migration.
-Only conventional Runner layouts and recognizable prepare commands are
-checked. The tool doesn't resolve packages, verify target linkage, check
-signing, or infer the global Flutter configuration. Verify with an iOS
-build before removing CocoaPods. See [Flutter's migration guide](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
+After publication, use these commands for one-off scans:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and [the release checklist](doc/RELEASE.md).
+```sh
+dart pub global activate flutter_swiftpm_preflight 0.1.0
+dart pub global run flutter_swiftpm_preflight /path/to/flutter_app
+```
 
-Licensed under the [MIT License](LICENSE).
+To try a source checkout before publication instead, run `dart pub get` from
+the checker repository, then `dart run flutter_swiftpm_preflight /path/to/flutter_app`.
+
+## Use it in CI
+
+From a project with the dev dependency installed:
+
+```sh
+dart run flutter_swiftpm_preflight --strict --json
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Scan completed. Findings are advisory without `--strict`. |
+| `1` | Scan completed with findings and `--strict` was set. |
+| `2` | Invalid arguments or files could not be inspected; details go to stderr. |
+
+JSON reports contain `schema_version: 1` and a `findings` array. Each finding
+has a rule code, a project-relative path, and guidance. Use the rule code
+rather than matching the human message. See the [worked example](example/example.md).
+
+## What it checks
+
+- Project-level SwiftPM settings in `pubspec.yaml`.
+- Generated Flutter plugin package markers in `Runner.xcodeproj`.
+- Recognizable Flutter prepare pre-actions in shared Xcode schemes.
+- Signs of CocoaPods integration such as a Podfile, Pods directories,
+  Xcode build phases, or configuration includes.
+
+The checker supports the standard Flutter iOS Runner layout. It does not
+resolve plugin compatibility, verify Xcode target linkage or signing, or
+check the global Flutter setting. A native extension may legitimately lack
+the Flutter prepare step, and CocoaPods can be an intentional fallback.
+Review each finding in context and verify an iOS build before removing Pods.
+See the [finding guide](doc/FINDINGS.md) and
+[Flutter's migration guide](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
+
+## Support and license
+
+Report false positives and other issues in the
+[issue tracker](https://github.com/rajiv24joshi/flutter-swiftpm-preflight/issues).
+Include the finding code, SDK and Xcode versions, and a small synthetic
+example. Do not attach employer code, signing files, or private configuration.
+
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
