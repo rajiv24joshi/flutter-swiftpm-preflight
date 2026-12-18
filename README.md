@@ -3,7 +3,7 @@
 A read-only Dart CLI for reviewing the Swift Package Manager migration of a
 Flutter iOS app with the standard Runner layout. It checks project-level
 SwiftPM settings, generated package markers, shared Xcode scheme pre-actions,
-and signs of CocoaPods integration. It needs Dart, not Flutter or Xcode, to scan.
+and signs of CocoaPods integration. It needs Dart 3.5.0 or newer, not Flutter or Xcode, to scan.
 
 **Unreleased.** The package is not on pub.dev yet. To try the feature branch
 from its checkout:

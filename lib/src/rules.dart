@@ -104,9 +104,7 @@ List<Finding> inspect(Project project) {
           .expand((action) => action.findElements('ExecutionAction'))
           .expand((action) => action.findElements('ActionContent'));
       final found = actions.any(
-        (action) => (action.getAttribute('scriptText') ?? '')
-            .split('\n')
-            .any(
+        (action) => (action.getAttribute('scriptText') ?? '').split('\n').any(
               (line) =>
                   !line.trimLeft().startsWith('#') && _prepare.hasMatch(line),
             ),

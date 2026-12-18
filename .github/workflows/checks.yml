@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - {os: ubuntu-latest, sdk: '3.14.0'}
+          - {os: ubuntu-latest, sdk: '3.5.0'}
           - {os: ubuntu-latest, sdk: stable}
           - {os: macos-latest, sdk: stable}
     steps:
@@ -25,7 +25,11 @@ jobs:
       - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         with:
           sdk: ${{ matrix.sdk }}
-      - run: dart pub get --enforce-lockfile
+      # Resolve versions compatible with the oldest SDK in its own job.
+      - if: matrix.sdk == '3.5.0'
+        run: dart pub get
+      - if: matrix.sdk != '3.5.0'
+        run: dart pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
       - run: dart test --reporter expanded

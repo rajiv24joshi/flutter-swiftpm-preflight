@@ -6,8 +6,8 @@ const schemesDir = 'ios/Runner.xcodeproj/xcshareddata/xcschemes';
 /// File contents only. Rules do not use the filesystem.
 final class Project {
   Project(Map<String, String> files, Set<String> artifacts)
-    : files = Map.unmodifiable(files),
-      artifacts = Set.unmodifiable(artifacts);
+      : files = Map.unmodifiable(files),
+        artifacts = Set.unmodifiable(artifacts);
 
   final Map<String, String> files;
   final Set<String> artifacts;
@@ -44,16 +44,15 @@ Project readProject(Directory root) {
   void readMatching(String relative, String suffix) {
     final directory = Directory(guardedPath(relative));
     if (!directory.existsSync()) return;
-    final candidates =
-        directory
-            .listSync(followLinks: false)
-            .map(
-              (entry) =>
-                  entry.uri.pathSegments.where((part) => part.isNotEmpty).last,
-            )
-            .where((name) => name.endsWith(suffix))
-            .toList()
-          ..sort();
+    final candidates = directory
+        .listSync(followLinks: false)
+        .map(
+          (entry) =>
+              entry.uri.pathSegments.where((part) => part.isNotEmpty).last,
+        )
+        .where((name) => name.endsWith(suffix))
+        .toList()
+      ..sort();
     for (final name in candidates) {
       // Backslash is legal in a POSIX filename and is not a path separator here.
       final path = '$relative/$name';

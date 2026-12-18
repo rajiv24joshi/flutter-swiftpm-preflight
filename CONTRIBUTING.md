@@ -1,6 +1,8 @@
 # Contributing
 
-Use Dart 3.14.0 or later. From the repository root:
+Use current stable Dart for contributions and the committed lockfile. The
+CLI also supports Dart 3.5.0, with a separate dependency-resolution CI job.
+From the repository root:
 
 ```sh
 dart pub get --enforce-lockfile
